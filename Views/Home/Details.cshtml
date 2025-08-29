@@ -1,0 +1,35 @@
+﻿@model Doctor
+
+<div class="card mb-3 col-12">
+    <div class="row g-0">
+        <div class="col-md-6">
+            <img src="~/Images/@Model.ImgUrl" class="img-fluid rounded-start" alt="@Model.Name">
+        </div>
+        <div class="col-md-6">
+            <div class="card-body">
+                <h5 class="card-title">@Model.Name</h5>
+
+                <p class="card-text">
+                    <strong>Specialization:</strong> @Model.Specialization
+                </p>
+
+                <p class="card-text">
+                    <small class="text-muted">Profile updated recently</small>
+                </p>
+
+                <a href="/Home/Index" class="btn btn-secondary">Back to Doctors</a>
+                <form action="/Cart/AddToCart" method="post">
+                    <input type="hidden" name="productId" value="@Model.Id" />
+                    <div class="row mb-3 d-flex justify-content-end">
+                        <div class="col-2">
+                            <input type="number" placeholder="count" class="form-control" name="count">
+                        </div>
+                        <div class="col-3">
+                            <button type="submit" class="btn btn-primary">Add To Card</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

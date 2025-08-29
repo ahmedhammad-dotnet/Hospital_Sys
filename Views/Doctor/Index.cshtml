@@ -1,0 +1,19 @@
+﻿@model List<Doctor>
+
+<h2>All Doctors</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-4 mb-3">
+            <div class="card" style="width: 18rem;">
+                <img src="~/images/@item.ImgUrl" class="card-img-top" alt="@item.Name" />
+                <div class="card-body">
+                    <h5 class="card-title">@item.Name</h5>
+                    <p class="card-text">Specialization: @item.Specialization</p>
+                    <a href="/Doctor/Details/@item.Id" class="btn btn-primary">Details</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,41 @@
+﻿@model Appointment
+@* 
+@{
+    ViewData["Title"] = "Edit Appointment";
+}
+ *@
+<h2>Edit Appointment</h2>
+
+<form asp-controller="Appointment" asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" /> <!-- مهم جدًا عشان التعديل يتم على نفس الحجز -->
+
+    <div class="mb-3">
+        <label asp-for="PatientName" class="form-label"></label>
+        <input asp-for="PatientName" class="form-control" />
+        <span asp-validation-for="PatientName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PhoneNumber" class="form-label"></label>
+        <input asp-for="PhoneNumber" class="form-control" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AppointmentDate" class="form-label"></label>
+        <input asp-for="AppointmentDate" class="form-control" type="datetime-local"
+               value="@Model.AppointmentDate.ToString("yyyy-MM-ddTHH:mm")" />
+        <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DoctorId" class="form-label">Choose Doctor</label>
+        <select asp-for="DoctorId" asp-items="ViewBag.Doctors" class="form-select"></select>
+        <span asp-validation-for="DoctorId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-warning">Update Appointment</button>
+    <a href="/Appointment/Index" class="btn btn-secondary">Cancel</a>
+</form>
+

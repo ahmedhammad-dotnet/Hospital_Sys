@@ -1,0 +1,59 @@
+﻿@model List<Appointment>
+@section Scripts
+{
+    @if(TempData["Success"] !=null)
+    {
+      <script>
+          toastr.success('@TempData["Success"]')
+      </script>    
+    }
+}
+   @{
+     int counter = 1;
+    }
+<h2>Appointment Records</h2>
+<h3>Total Appointments: @ViewBag.TotalAppointments</h3>
+
+<a href="/Appointment/Create" class="btn btn-success mb-3">Add New Appointment</a>
+
+<form action="/Appointment/Index">
+    <div class="row mb-3">
+        <div class="col-3">
+            <input type="search" placeholder="search" class="form-control" name="search">
+        </div>
+        <div class="col-3">
+            <button type="submit" class="btn btn-primary">search</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Patient</th>
+            <th>Phone</th>
+            <th>Date</th>
+            <th>Doctor</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@counter</td>
+                <td>@item.PatientName</td>
+                <td>@item.PhoneNumber</td>
+                <td>@item.AppointmentDate.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@item.Doctor?.Name</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/Appointment/Edit/@item.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" href="/Appointment/Delete/@item.Id" onclick="return confirm('Are you sure you want to delete this appointment?');">Delete</a>
+                </td>
+            </tr>
+            counter++;
+        }
+    </tbody>
+</table>
+

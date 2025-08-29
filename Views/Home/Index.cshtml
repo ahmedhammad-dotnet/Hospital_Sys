@@ -1,0 +1,25 @@
+﻿@section Scripts
+{
+    <partial name="_NotifationPartial.cshtml"></partial>
+}
+@model List<Doctor>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+            <div class="col-4 d-flex mb-3">
+                <div class="card" style="width: 18rem;">
+                    <a href="/Home/Details?id=@item.Id">
+                        <img src="~/Images/@item.ImgUrl" class="card-img-top" alt="@item.Name">
+                    </a>
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="card-text text-muted">
+                            <strong>Specialization:</strong> @item.Specialization
+                        </p>
+                        <a href="/Home/Details?id=@item.Id" class="btn btn-primary">View Profile</a>
+                    </div>
+                </div>
+            </div>
+    }
+</div>

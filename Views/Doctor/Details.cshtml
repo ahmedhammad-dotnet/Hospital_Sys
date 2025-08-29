@@ -1,0 +1,16 @@
+﻿@model Doctor
+
+<div class="card mb-3">
+    <div class="row g-0">
+        <div class="col-md-5">
+            <img src="~/images/@Model.ImgUrl" class="img-fluid rounded-start" alt="@Model.Name">
+        </div>
+        <div class="col-md-7">
+            <div class="card-body">
+                <h3 class="card-title">@Model.Name</h3>
+                <p class="card-text"><strong>Specialization:</strong> @Model.Specialization</p>
+                <a href="/Doctor/Index" class="btn btn-secondary">Back to Doctors</a>
+            </div>
+        </div>
+    </div>
+</div>
